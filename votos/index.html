@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug - Resultados Electorales</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Resultados Electorales - DEBUG MODE</h1>
+            <div class="subtitle">Sistema de Prueba con Datos Simulados</div>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-badge">
+                <div class="status-indicator"></div>
+                <span>Simulación Activa</span>
+            </div>
+            <div class="status-badge">
+                <span>⏱️ Última actualización: <strong id="lastUpdate">--</strong></span>
+            </div>
+            <div class="status-badge">
+                <span>🔄 Actualizaciones: <strong id="updateCount">0</strong></span>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="dual-section">
+                <div class="mesas-section">
+                    <div class="section-header">
+                        <h2>📍 Progreso de Escrutinio</h2>
+                        <div class="mesas-stats">
+                            <span><strong id="mesasEscrutadas">0</strong> / <strong id="mesasTotales">40,900</strong> mesas</span>
+                            <span><strong id="porcentajeEscrutado">0.00%</strong></span>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="mesasChart" width="600" height="250"></canvas>
+                    </div>
+                </div>
+
+                <div class="prediction-section">
+                    <div class="section-header">
+                        <h2>🔮 Predicción Estadística</h2>
+                    </div>
+
+                    <div class="prediction-winner">
+                        <h3>Ganador Proyectado</h3>
+                        <div class="winner-name" id="predictedWinner">Calculando...</div>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" id="confidenceBar" style="width: 0%">
+                                <span id="confidenceText">0%</span>
+                            </div>
+                        </div>
+                        <div style="color: #6c757d; margin-top: 10px;">
+                            <strong>Confianza de predicción</strong>
+                        </div>
+                    </div>
+
+                    <div class="statistical-proof">
+                        <h3>📐 Análisis Matemático</h3>
+
+                        <div class="proof-item">
+                            <div class="label">Diferencia de votos</div>
+                            <div class="value" id="voteDifference">0</div>
+                        </div>
+
+                        <div class="proof-item">
+                            <div class="label">Votos restantes (estimado)</div>
+                            <div class="value" id="remainingVotes">0</div>
+                        </div>
+
+                        <div class="proof-item">
+                            <div class="label">Margen necesario para cambio</div>
+                            <div class="value" id="requiredMargin">0%</div>
+                        </div>
+
+                        <div class="proof-item">
+                            <div class="label">Intervalo de confianza (95%)</div>
+                            <div class="value" id="confidenceInterval">±0%</div>
+                        </div>
+
+                        <div class="formula" id="statisticalFormula">
+                            Calculando análisis estadístico...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="candidates-section">
+                <h2>Candidaturas</h2>
+
+                <div class="candidate-tabs">
+                    <button class="tab-button active" onclick="showCandidate('john')">
+                        1. John Doe
+                    </button>
+                    <button class="tab-button" onclick="showCandidate('jane')">
+                        2. Jane Doe
+                    </button>
+                </div>
+
+                <div id="john-detail" class="candidate-detail active">
+                    <div class="candidate-header">
+                        <div class="candidate-name">1. John Doe</div>
+                        <div class="winner-badge" id="john-winner" style="display: none;">✓ Electo</div>
+                    </div>
+                    <div class="percentage-display" id="john-percentage">0.00%</div>
+                    <div class="chart-container">
+                        <canvas id="johnChart" width="800" height="300"></canvas>
+                    </div>
+                </div>
+
+                <div id="jane-detail" class="candidate-detail">
+                    <div class="candidate-header">
+                        <div class="candidate-name">2. Jane Doe</div>
+                        <div class="winner-badge" id="jane-winner" style="display: none;">✓ Electo</div>
+                    </div>
+                    <div class="percentage-display" id="jane-percentage">0.00%</div>
+                    <div class="chart-container">
+                        <canvas id="janeChart" width="800" height="300"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="votes-summary">
+                <h3>Resumen de Votación</h3>
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <div class="label">Válidamente Emitidos</div>
+                        <div class="value" id="votosValidos">0</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="label">Votos Nulos</div>
+                        <div class="value" id="votosNulos">0</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="label">Votos en Blanco</div>
+                        <div class="value" id="votosBlanco">0</div>
+                    </div>
+                    <div class="summary-item" style="border-left-color: #28a745;">
+                        <div class="label">Total Votación</div>
+                        <div class="value" id="totalVotacion">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
